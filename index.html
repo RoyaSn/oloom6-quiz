@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1023">
+<title>آزمون علوم ششم | مرور درس ۱ تا ۵</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#e9f1ff;
+    --muted:#9fb0d0;
+    --teal:#38bdf8;
+    --pink:#f472b6;
+    --gold:#fbbf24;
+    --green:#34d399;
+    --rose:#fb7185;
+    --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100vh;
+    min-height:100dvh;
+    font-family:"Vazirmatn","IRANSans","Segoe UI",Tahoma,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 650px at 88% -12%, rgba(168,85,247,.35) 0%, transparent 60%),
+      radial-gradient(900px 600px at -5% 15%, rgba(56,189,248,.22) 0%, transparent 55%),
+      linear-gradient(165deg,#070a16 0%,#0b1023 45%,#0a0f22 100%);
+    background-attachment:fixed;
+    -webkit-tap-highlight-color:transparent;
+    overflow-x:hidden;
+  }
+
+  /* ---------- background decoration ---------- */
+  .bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.32;animation:float 16s ease-in-out infinite}
+  .b1{width:300px;height:300px;background:#38bdf8;top:-90px;right:-80px}
+  .b2{width:340px;height:340px;background:#a855f7;bottom:-120px;left:-100px;animation-delay:-6s}
+  .b3{width:240px;height:240px;background:#f472b6;top:52%;left:-90px;animation-delay:-10s;opacity:.24}
+  .stars{
+    position:absolute;inset:0;
+    background-image:
+      radial-gradient(1.6px 1.6px at 8% 12%, #fff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 22% 34%, #cfe9ff 50%, transparent 51%),
+      radial-gradient(1.8px 1.8px at 38% 8%, #fff 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 52% 26%, #ffe9f7 50%, transparent 51%),
+      radial-gradient(1.7px 1.7px at 68% 14%, #fff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 82% 30%, #cfe9ff 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 92% 6%, #fff 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 14% 62%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 30% 78%, #dbeafe 50%, transparent 51%),
+      radial-gradient(1.7px 1.7px at 46% 56%, #fff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 62% 84%, #ffe9f7 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 76% 66%, #fff 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 88% 90%, #cfe9ff 50%, transparent 51%);
+    opacity:.55;
+    animation:twinkle 5.5s ease-in-out infinite alternate;
+  }
+
+  /* ---------- layout ---------- */
+  .stage{
+    position:relative;z-index:1;
+    min-height:100vh;min-height:100dvh;
+    display:flex;align-items:center;justify-content:center;
+    padding:18px 14px 44px;
+  }
+  .card{
+    position:relative;overflow:hidden;
+    width:100%;max-width:760px;
+    padding:18px 18px 22px;
+    border-radius:26px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.03));
+    box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    backdrop-filter:blur(16px) saturate(140%);
+    animation:rise .5s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .card::before{
+    content:'';position:absolute;inset-inline:0;top:0;height:3px;
+    background:linear-gradient(90deg,var(--teal),var(--pink),var(--gold));
+    opacity:.9;
+  }
+  .card.shake{animation:shake .42s ease}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .logo{
+    flex:0 0 auto;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:24px;
+    background:linear-gradient(135deg, rgba(56,189,248,.35), rgba(244,114,182,.3));
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 8px 22px rgba(56,189,248,.18);
+  }
+  h1{font-size:18px;margin:0;font-weight:800;letter-spacing:.2px}
+  .sub{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+  .sound{
+    flex:0 0 auto;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+    font-size:18px;cursor:pointer;
+    background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);
+    transition:background .2s, border-color .2s, transform .15s, opacity .2s;
+    font-family:inherit;
+  }
+  .sound:hover{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.5)}
+  .sound:active{transform:scale(.94)}
+  .sound.off{opacity:.55}
+
+  /* ---------- hud ---------- */
+  .hud{display:grid;gap:9px;margin:14px 0 4px}
+  .progress{
+    height:8px;border-radius:99px;overflow:hidden;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.08);
+  }
+  .bar{
+    height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--teal),var(--pink));
+    box-shadow:0 0 14px rgba(56,189,248,.5);
+    transition:width .45s cubic-bezier(.3,1,.3,1);
+  }
+  .hudrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .dots{display:flex;gap:5px;flex-wrap:wrap}
+  .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:rgba(255,255,255,.14);
+    transition:transform .25s, background .25s, box-shadow .25s;
+  }
+  .dot.tried{background:rgba(251,191,36,.55)}
+  .dot.ok{background:var(--green);box-shadow:0 0 10px rgba(52,211,153,.7)}
+  .dot.fixed{background:var(--gold);box-shadow:0 0 10px rgba(251,191,36,.6)}
+  .dot.now{transform:scale(1.35);background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.14)}
+  .score{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+
+  /* ---------- start screen ---------- */
+  .intro{text-align:center;padding:8px 4px 2px;animation:fadein .4s ease both}
+  .hero{
+    font-size:54px;line-height:1;margin-bottom:2px;
+    filter:drop-shadow(0 12px 22px rgba(56,189,248,.4));
+    animation:bob 3.2s ease-in-out infinite;
+  }
+  .intro h2{font-size:22px;margin:8px 0 0;font-weight:800}
+  .intro p{color:#c8d6f0;font-size:14.5px;line-height:2;margin:8px auto 0;max-width:540px}
+  .lessonchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:6px 12px;border-radius:99px;
+    font-size:12.5px;font-weight:700;line-height:1.6;
+    border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.07);
+    white-space:nowrap;
+  }
+  .rules{
+    list-style:none;padding:0;margin:16px auto 20px;max-width:470px;
+    display:grid;gap:8px;text-align:right;
+  }
+  .rules li{
+    position:relative;padding:10px 40px 10px 14px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;
+    font-size:14px;line-height:1.85;color:#dce7fb;
+  }
+  .rules li::before{content:'✦';position:absolute;right:15px;top:11px;color:var(--teal)}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    font-family:inherit;font-weight:800;font-size:16px;line-height:1.5;
+    padding:13px 22px;border-radius:16px;border:none;cursor:pointer;
+    transition:transform .16s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .btn.primary{
+    background:linear-gradient(135deg,#38bdf8,#a855f7);
+    color:#04121f;
+    box-shadow:0 14px 34px rgba(56,189,248,.3);
+  }
+  .btn.primary:hover{transform:translateY(-2px);filter:brightness(1.07)}
+  .btn.primary:active{transform:translateY(0) scale(.98)}
+  .btn.primary.big{font-size:17px;padding:15px 30px;border-radius:18px;animation:glow 3s ease-in-out infinite}
+
+  /* ---------- question ---------- */
+  .qwrap{animation:fadein .35s ease both}
+  .qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+  .counter{font-size:12.5px;color:var(--muted);font-weight:600}
+  .qtext{font-size:19px;line-height:1.95;font-weight:700;margin:8px 0 16px}
+  .options{display:grid;gap:10px;grid-template-columns:1fr}
+  @media(min-width:640px){.options{grid-template-columns:1fr 1fr}}
+  .opt{
+    display:flex;align-items:center;gap:12px;
+    width:100%;padding:13px 14px;border-radius:16px;cursor:pointer;
+    text-align:right;font-family:inherit;font-size:16px;font-weight:600;line-height:1.75;
+    color:var(--ink);
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.13);
+    transition:transform .18s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, opacity .2s ease;
+  }
+  .opt:hover:not(:disabled){
+    transform:translateY(-2px);
+    background:rgba(56,189,248,.12);
+    border-color:rgba(56,189,248,.55);
+    box-shadow:0 10px 26px rgba(56,189,248,.14);
+  }
+  .opt:active:not(:disabled){transform:translateY(0) scale(.99)}
+  .opt:disabled{cursor:default}
+  .opt .key{
+    flex:0 0 auto;width:30px;height:30px;border-radius:10px;
+    display:grid;place-items:center;font-weight:800;font-size:14px;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);
+    transition:background .2s, color .2s;
+  }
+  .opt .otext{flex:1 1 auto;min-width:0}
+  .opt.correct{
+    background:linear-gradient(135deg, rgba(52,211,153,.3), rgba(52,211,153,.12));
+    border-color:var(--green);
+    box-shadow:0 0 0 1px rgba(52,211,153,.5), 0 12px 30px rgba(52,211,153,.18);
+    animation:pop .35s ease;
+  }
+  .opt.correct .key{background:var(--green);color:#05231a;border-color:transparent}
+  .opt.wrong{
+    background:rgba(251,113,133,.13);
+    border-color:rgba(251,113,133,.5);
+    color:#ffd7dd;opacity:.6;
+  }
+  .opt.wrong .key{background:rgba(251,113,133,.75);color:#2a0509;border-color:transparent}
+
+  /* ---------- feedback ---------- */
+  .feedback{
+    margin-top:16px;padding:15px 16px 16px;border-radius:18px;
+    border:1px solid transparent;font-size:15px;line-height:1.95;
+    animation:fadein .32s ease both;
+  }
+  .feedback.good{
+    background:linear-gradient(135deg, rgba(52,211,153,.17), rgba(56,189,248,.1));
+    border-color:rgba(52,211,153,.45);
+    box-shadow:0 12px 34px rgba(52,211,153,.12);
+  }
+  .feedback.bad{
+    background:linear-gradient(135deg, rgba(251,191,36,.15), rgba(251,113,133,.1));
+    border-color:rgba(251,191,36,.45);
+  }
+  .fb-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:800;font-size:16.5px;margin-bottom:6px}
+  .badge{
+    font-size:11.5px;font-weight:700;line-height:1.8;padding:3px 10px;border-radius:99px;
+    background:rgba(52,211,153,.18);border:1px solid rgba(52,211,153,.5);color:#9df5cf;
+  }
+  .badge.gold{background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.55);color:#ffe0a3}
+  .fb-body{color:#e2ecff}
+  .hint{color:#ffe6b8;font-weight:600}
+  .pep{
+    margin-top:8px;color:#b9c9e6;font-size:13.5px;line-height:1.9;
+    border-right:3px solid rgba(56,189,248,.6);padding-right:10px;
+  }
+  .fb-note{margin-top:8px;font-size:13px;color:var(--muted)}
+  .fb-actions{margin-top:13px;display:flex;justify-content:flex-start}
+
+  /* ---------- end screen ---------- */
+  .endwrap{animation:fadein .4s ease both;text-align:center;padding-top:4px}
+  .medal{font-size:60px;line-height:1.1;margin:6px 0 2px;filter:drop-shadow(0 12px 24px rgba(251,191,36,.35));animation:bob 3.4s ease-in-out infinite}
+  .endtitle{font-size:22px;font-weight:800;margin:8px 0 0}
+  .endsub{color:#c8d6f0;font-size:14.5px;line-height:2;margin:8px auto 0;max-width:540px}
+  .starrow{display:flex;justify-content:center;flex-wrap:wrap;gap:3px;font-size:18px;margin:14px 0 2px}
+  .starrow .s1{color:var(--gold);text-shadow:0 0 10px rgba(251,191,36,.65)}
+  .starrow .s0{color:rgba(255,255,255,.18)}
+  .starnote{font-size:12.5px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+  .stat{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:12px 6px}
+  .stat b{display:block;font-size:22px;font-weight:800}
+  .stat span{font-size:11.5px;color:var(--muted);line-height:1.7}
+  .motiv{
+    margin:0 0 14px;padding:13px 15px;border-radius:16px;
+    background:linear-gradient(135deg, rgba(56,189,248,.12), rgba(168,85,247,.12));
+    border:1px solid rgba(255,255,255,.14);
+    color:#dbe7ff;font-size:14px;line-height:2;text-align:right;
+  }
+  .reviewhead{font-weight:800;font-size:16px;text-align:right;margin:4px 0 2px}
+  .review{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px;text-align:right}
+  .review li{
+    background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;
+    padding:12px 14px;font-size:14px;line-height:1.95;
+  }
+  .review li.nope{
+    text-align:center;color:#9df5cf;
+    background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.35);
+  }
+  .review .rq{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .review .rnum{font-size:12px;color:var(--muted);font-weight:600}
+  .review .rq2{font-weight:700;margin-bottom:6px}
+  .review .rw{color:#ffb8c4}
+  .review .rc{color:#8ef0c8;font-weight:600;margin-top:3px}
+  .review .re{color:var(--muted);font-size:13.5px;margin-top:4px}
+  .actions{margin-top:18px;display:flex;justify-content:center}
+  .foot{margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+
+  /* ---------- confetti ---------- */
+  #confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60}
+  .cft{position:absolute;top:-16px;border-radius:3px;animation:fall linear forwards}
+
+  /* ---------- keyframes ---------- */
+  @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.03)}100%{transform:scale(1)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(18px,-26px,0) scale(1.06)}}
+  @keyframes twinkle{from{opacity:.35}to{opacity:.78}}
+  @keyframes glow{0%,100%{box-shadow:0 14px 34px rgba(56,189,248,.3)}50%{box-shadow:0 14px 46px rgba(168,85,247,.55)}}
+  @keyframes fall{to{transform:translateY(110vh) rotate(var(--rot));opacity:.85}}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <div class="stars"></div>
+</div>
+
+<main class="stage">
+  <section class="card" id="card">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🔬</div>
+        <div>
+          <h1>آزمون علوم ششم</h1>
+          <p class="sub">مرور درس ۱ تا ۵ • از زنگ علوم تا زمین پویا</p>
+        </div>
+      </div>
+      <button class="sound" id="soundBtn" type="button" aria-label="روشن یا خاموش کردن صدا" aria-pressed="true">🔊</button>
+    </header>
+
+    <div class="hud" id="hud" hidden>
+      <div class="progress" id="progressEl" role="progressbar" aria-label="پیشرفت آزمون" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0">
+        <div class="bar" id="bar"></div>
+      </div>
+      <div class="hudrow">
+        <div class="dots" id="dots"></div>
+        <div class="score">⭐ <span id="starCount">۰</span> از ۱۵</div>
+      </div>
+    </div>
+
+    <div id="view"></div>
+  </section>
+</main>
+
+<div id="confetti" aria-hidden="true"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============ داده‌ها ============ */
+  var lessons = {
+    s1:{ name:'زنگ علوم', icon:'🔍', color:'#38bdf8' },
+    s2:{ name:'سرگذشت دفتر من', icon:'📒', color:'#f472b6' },
+    s3:{ name:'کارخانهٔ کاغذسازی', icon:'🏭', color:'#fbbf24' },
+    s4:{ name:'سفر به اعماق زمین', icon:'🏔️', color:'#34d399' },
+    s5:{ name:'زمین پویا', icon:'🌋', color:'#fb7185' }
+  };
+
+  var questions = [
+    {
+      lesson:'s1',
+      q:'در روش علمی، دانشمندان برای حل یک مسئله معمولاً از کجا شروع می‌کنند؟',
+      options:[
+        'با نوشتن نتیجهٔ آزمایش',
+        'با مشاهدهٔ دقیق و پرسیدن سؤال',
+        'با حدس زدن جواب نهایی',
+        'با ساختن وسیلهٔ آزمایشگاهی'
+      ],
+      answer:1,
+      hint:'به نخستین کار یک دانشمند کنجکاو فکر کن؛ او با دقت نگاه می‌کند و دربارهٔ آنچه دیده سؤال می‌پرسد.',
+      explain:'گام نخست روش علمی، مشاهدهٔ دقیق و پرسش است. سپس فرضیه می‌سازیم، آزمایش می‌کنیم، نتیجه را ثبت می‌کنیم و آن را گزارش می‌دهیم.'
+    },
+    {
+      lesson:'s1',
+      q:'در یک آزمایش، اگر بخواهیم بفهمیم آیا یک چیز روی نتیجه اثر دارد، چه باید بکنیم؟',
+      options:[
+        'همهٔ شرایط را با هم تغییر دهیم',
+        'فقط همان یک چیز را تغییر دهیم و بقیهٔ شرایط را یکسان نگه داریم',
+        'آزمایش را فقط یک بار انجام دهیم',
+        'نتیجه را قبل از انجام آزمایش بنویسیم'
+      ],
+      answer:1,
+      hint:'به یک مقایسهٔ منصفانه فکر کن؛ اگر همه‌چیز با هم عوض شود، نمی‌فهمیم کدام عامل نتیجه را تغییر داده است.',
+      explain:'در آزمایش باید تنها یک عامل را تغییر دهیم و بقیهٔ شرایط را یکسان نگه داریم. بهتر است آزمایش را چند بار تکرار کنیم تا نتیجهٔ آن درست و قابل اعتماد باشد.'
+    },
+    {
+      lesson:'s2',
+      q:'مهم‌ترین مادهٔ سازندهٔ کاغذ کدام است؟',
+      options:['آهن','پلاستیک','سلولز (الیاف گیاهی)','شیشه'],
+      answer:2,
+      hint:'کاغذ از درخت ساخته می‌شود؛ ماده‌ای که دیوارهٔ سلول‌های گیاهی را می‌سازد و نامش با «س» شروع می‌شود.',
+      explain:'کاغذ از الیاف سلولز ساخته می‌شود. سلولز مادهٔ اصلی دیوارهٔ سلول‌های گیاهی است و بیشتر آن از چوب درختان به دست می‌آید.'
+    },
+    {
+      lesson:'s2',
+      q:'مردم پیش از اختراع کاغذ، بیشتر روی چه چیزهایی می‌نوشتند؟',
+      options:[
+        'سنگ، لوح گلی، پاپیروس و پوست حیوانات',
+        'کاغذ و مداد',
+        'پلاستیک و فلز',
+        'شیشه و آهن'
+      ],
+      answer:0,
+      hint:'به مصر باستان و بین‌النهرین فکر کن؛ در مصر از گیاه پاپیروس و در بین‌النهرین از لوح‌های گلی استفاده می‌شد.',
+      explain:'پیش از کاغذ، مردم روی سنگ، لوح‌های گلی، پاپیروس و پوست حیوانات می‌نوشتند. کاغذ را چینی‌ها اختراع کردند و حدود ۲۰۰۰ سال پیش به ایران رسید.'
+    },
+    {
+      lesson:'s2',
+      q:'بازیافت کاغذ چه سودی دارد؟',
+      options:[
+        'باعث می‌شود درختان بیشتری قطع شوند',
+        'باعث کم شدن قطع درختان و صرفه‌جویی در آب و انرژی می‌شود',
+        'کاغذ را از پلاستیک می‌سازد',
+        'کاغذ را به شیشه تبدیل می‌کند'
+      ],
+      answer:1,
+      hint:'به جنگل‌ها و درختانی فکر کن که برای ساختن کاغذ نو باید قطع شوند.',
+      explain:'با بازیافت کاغذ، درختان کمتری قطع می‌شوند، زباله کمتر می‌شود و در آب و انرژی صرفه‌جویی می‌شود. کاغذ بازیافتی را می‌توان دوباره به کاغذ نو تبدیل کرد.'
+    },
+    {
+      lesson:'s3',
+      q:'در کارخانهٔ کاغذسازی، بعد از خرد کردن چوب، برای جدا کردن الیاف آن چه کاری انجام می‌دهند؟',
+      options:[
+        'چوب را با مواد شیمیایی و گرما می‌پزند تا خمیر کاغذ به دست آید',
+        'چوب را با چکش می‌کوبند تا به فولاد تبدیل شود',
+        'چوب را در یخچال می‌گذارند تا سفت شود',
+        'چوب را می‌سوزانند و از خاکستر آن کاغذ می‌سازند'
+      ],
+      answer:0,
+      hint:'به مرحله‌ای به نام «خمیرسازی» فکر کن؛ در آن از مواد شیمیایی و گرما استفاده می‌شود.',
+      explain:'در بخش خمیرسازی، تراشه‌های چوب را با مواد شیمیایی (مانند سود سوزآور) و گرما می‌پزند تا لیگنین جدا شود و الیاف سلولز آزاد شود؛ نتیجه، خمیر کاغذ است.'
+    },
+    {
+      lesson:'s3',
+      q:'کدام مورد از مراحل کارخانهٔ کاغذسازی نیست؟',
+      options:[
+        'خمیر کردن چوب',
+        'شست‌وشو و سفید کردن خمیر',
+        'خشک کردن و برش کاغذ',
+        'ذوب کردن کاغذ و ریختن آن در قالب'
+      ],
+      answer:3,
+      hint:'به کارهایی فکر کن که در کارخانهٔ کاغذسازی انجام می‌شود؛ آیا در آنجا کاغذ را ذوب می‌کنند؟',
+      explain:'مراحل کارخانهٔ کاغذسازی شامل پوست‌گیری و خرد کردن چوب، خمیرسازی با مواد شیمیایی، شست‌وشو و سفید کردن، صاف کردن، خشک کردن با غلتک‌های داغ و برش و بسته‌بندی است. کاغذ ذوب نمی‌شود!'
+    },
+    {
+      lesson:'s4',
+      q:'لایه‌های درون زمین از بیرون به درون به‌ترتیب کدام‌اند؟',
+      options:[
+        'پوسته، هسته، گوشته',
+        'پوسته، گوشته، هسته',
+        'گوشته، پوسته، هسته',
+        'هسته، گوشته، پوسته'
+      ],
+      answer:1,
+      hint:'اول جایی که ما روی آن زندگی می‌کنیم، بعد لایهٔ ضخیم میانی و در پایان مرکز بسیار داغ زمین.',
+      explain:'از بیرون به درون: پوسته (لایهٔ نازکی که ما روی آن زندگی می‌کنیم)، گوشته (لایهٔ ضخیم و داغ) و هسته (مرکز زمین). هرچه به اعماق زمین می‌رویم، دما و فشار بیشتر می‌شود.'
+    },
+    {
+      lesson:'s4',
+      q:'سنگ‌های آذرین چگونه درست می‌شوند؟',
+      options:[
+        'از سرد و سفت شدن مواد مذاب (ماگما)',
+        'از روی هم قرار گرفتن مواد در دریا',
+        'از تغییر سنگ‌ها در اثر گرما و فشار',
+        'از تجزیهٔ گیاهان و جانوران'
+      ],
+      answer:0,
+      hint:'به آتشفشان فکر کن؛ وقتی مواد مذاب سرد می‌شوند، چه چیزی درست می‌شود؟',
+      explain:'سنگ‌های آذرین از سرد و سفت شدن ماگما در سطح زمین یا درون آن درست می‌شوند؛ مانند بازالت و گرانیت.'
+    },
+    {
+      lesson:'s4',
+      q:'سنگ مرمر از کدام دستهٔ سنگ‌هاست؟',
+      options:['آذرین','رسوبی','دگرگونی','آلی'],
+      answer:2,
+      hint:'مرمر از تغییر سنگ آهک در اثر گرما و فشار زیاد درون زمین به دست می‌آید؛ به چنین سنگ‌هایی چه می‌گویند؟',
+      explain:'مرمر سنگ دگرگونی است؛ سنگ آهک در اثر گرما و فشار زیاد به مرمر تبدیل می‌شود. سنگ‌های دگرگونی از تغییر سنگ‌های دیگر درست می‌شوند.'
+    },
+    {
+      lesson:'s4',
+      q:'خاک چگونه به وجود می‌آید؟',
+      options:[
+        'از خرد شدن سنگ‌ها در مدت زمان بسیار طولانی',
+        'از سرد شدن سریع ماگما در یک شب',
+        'از فشرده شدن زباله‌های شهری',
+        'از حل شدن نمک در آب'
+      ],
+      answer:0,
+      hint:'به سنگ‌هایی فکر کن که در اثر آب، باد، گرما و سرما کم‌کم خرد و پودر می‌شوند.',
+      explain:'خاک از خرد شدن سنگ‌ها در طول زمان‌های بسیار طولانی و با کمک آب، باد، تغییرات دما و جانداران به وجود می‌آید. تشکیل خاک سال‌های زیادی طول می‌کشد.'
+    },
+    {
+      lesson:'s5',
+      q:'زمین‌لرزه چگونه رخ می‌دهد؟',
+      options:[
+        'وقتی سنگ‌های پوستهٔ زمین در محل گسل می‌شکنند و جابه‌جا می‌شوند و انرژی آزاد می‌شود',
+        'وقتی باد شدیدی می‌وزد',
+        'وقتی آب دریاها بالا می‌آید',
+        'وقتی خورشید به زمین نزدیک‌تر می‌شود'
+      ],
+      answer:0,
+      hint:'به شکستن و جابه‌جا شدن سنگ‌ها در پوستهٔ زمین فکر کن؛ انرژی ذخیره‌شده یک‌باره آزاد می‌شود.',
+      explain:'پوستهٔ زمین از ورقه‌های بزرگ ساخته شده است که آرام حرکت می‌کنند. وقتی این ورقه‌ها به هم فشار می‌آورند، سنگ‌ها در محل گسل می‌شکنند و انرژی آزاد می‌شود؛ این انرژی، امواج زمین‌لرزه را می‌سازد.'
+    },
+    {
+      lesson:'s5',
+      q:'بزرگای زمین‌لرزه را با چه چیزی اندازه‌گیری می‌کنند؟',
+      options:['دماسنج','فشارسنج هوا','مقیاس ریشتر','متر و خط‌کش'],
+      answer:2,
+      hint:'دستگاه ثبت لرزش زمین «لرزه‌سنج» است و نام مقیاس اندازه‌گیری بزرگی زمین‌لرزه با حرف «ر» شروع می‌شود.',
+      explain:'لرزش‌های زمین با دستگاه لرزه‌سنج ثبت می‌شود و بزرگی زمین‌لرزه را با مقیاس ریشتر اندازه می‌گیرند. هرچه عدد ریشتر بیشتر باشد، زمین‌لرزه قوی‌تر است.'
+    },
+    {
+      lesson:'s5',
+      q:'هنگام وقوع زمین‌لرزه در خانه، بهترین کار چیست؟',
+      options:[
+        'رفتن به آسانسور',
+        'پناه گرفتن زیر میز محکم و دور شدن از پنجره‌ها',
+        'ایستادن کنار پنجره و تماشای بیرون',
+        'پرش از پنجره به بیرون'
+      ],
+      answer:1,
+      hint:'به جای امنی فکر کن که از سر و صورتت در برابر وسایل شکستنی محافظت کند.',
+      explain:'هنگام زمین‌لرزه باید خونسرد باشیم، زیر میز محکم پناه بگیریم یا کنار دیوار داخلی بنشینیم، از پنجره‌ها و وسایل شکستنی دور شویم و به آسانسور نرویم. پس از پایان لرزش، با احتیاط از ساختمان بیرون برویم.'
+    },
+    {
+      lesson:'s5',
+      q:'در آتشفشان، به مواد مذابی که از دهانهٔ آن بیرون می‌آید چه می‌گویند؟',
+      options:['ماگما','گدازه','خمیر کاغذ','رسوب'],
+      answer:1,
+      hint:'مواد مذاب درون زمین «ماگما» نام دارد؛ وقتی به بیرون می‌رسد، نام دیگری دارد.',
+      explain:'مواد مذاب درون زمین ماگما نام دارد و وقتی از دهانهٔ آتشفشان بیرون می‌آید، گدازه نامیده می‌شود. خاکستر و مواد آتشفشانی، خاک اطراف را حاصلخیز می‌کند.'
+    }
+  ];
+
+  var praises = [
+    'آفرین! مثل یک دانشمند واقعی فکر کردی 🌟',
+    'عالی بود! ذهنت مثل یک آزمایشگاه فعال است 🧪',
+    'درست است! یک قدم به کشف‌های بزرگ نزدیک‌تر شدی 🚀',
+    'بارک‌الله! جوابت مثل کاغذ سفید، پاک و بی‌درز است 📄✨',
+    'فوق‌العاده! زمین هم از این جواب تو خوشحال شد 🌍💚',
+    'صد در صد درست! تو یک کاوشگر کنجکاو هستی 🔭',
+    'بله! این همان جوابی است که یک دانشمند می‌دهد 🧠✨',
+    'چه جوابی! ستاره‌ها هم برایت دست می‌زنند 🌠'
+  ];
+
+  var pepTalks = [
+    'اشتباه هم بخشی از یادگیری است؛ دانشمندان هم بارها آزمایش می‌کنند تا به جواب برسند.',
+    'هر بار که دوباره تلاش می‌کنی، مغزت قوی‌تر می‌شود.',
+    'کنجکاوی، کلید همهٔ کشف‌های بزرگ است.',
+    'سؤال پرسیدن نشانهٔ باهوشی است، نه ندانستن.',
+    'امروز یک قدم بیشتر یاد گرفتی؛ همین قدم‌ها تو را دانشمند می‌کنند.',
+    'به خودت ایمان داشته باش؛ هر تلاش، تو را به جواب نزدیک‌تر می‌کند.'
+  ];
+
+  var closingLines = [
+    'یادگیری مثل ساختن کاغذ است: کمی صبر و تلاش می‌خواهد، ولی نتیجه‌اش ارزشمند است. 📄',
+    'زمین پویاست و ذهن تو هم پویا؛ همین کنجکاوی تو را به کشف‌های بزرگ می‌رساند. 🌍',
+    'هر سؤال، یک پنجره به دنیای دانش است؛ پنجره‌ها را باز نگه دار. 🪟✨'
+  ];
+
+  /* ============ عناصر ============ */
+  var view = document.getElementById('view');
+  var hud = document.getElementById('hud');
+  var bar = document.getElementById('bar');
+  var dotsEl = document.getElementById('dots');
+  var starCount = document.getElementById('starCount');
+  var card = document.getElementById('card');
+  var soundBtn = document.getElementById('soundBtn');
+  var progressEl = document.getElementById('progressEl');
+  var confettiLayer = document.getElementById('confetti');
+
+  /* ============ کمکی‌ها ============ */
+  function fa(n){
+    return String(n).replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[+d]; });
+  }
+  function pick(arr, seed){
+    var i = ((seed % arr.length) + arr.length) % arr.length;
+    return arr[i];
+  }
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ============ صدا ============ */
+  var soundOn = true;
+  var actx = null;
+  function ac(){
+    if(!soundOn) return null;
+    try{
+      if(!actx){
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if(!Ctx) return null;
+        actx = new Ctx();
+      }
+      if(actx.state === 'suspended') actx.resume();
+      return actx;
+    }catch(e){ return null; }
+  }
+  function blip(freq, when, dur, type, vol){
+    var c = ac(); if(!c) return;
+    try{
+      var o = c.createOscillator();
+      var g = c.createGain();
+      o.type = type || 'sine';
+      o.frequency.value = freq;
+      var t = c.currentTime + when;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g);
+      g.connect(c.destination);
+      o.start(t);
+      o.stop(t + dur + 0.03);
+    }catch(e){}
+  }
+  function playCorrect(){
+    [523.25, 659.25, 783.99, 1046.5].forEach(function(f, k){
+      blip(f, k * 0.085, 0.2, 'triangle', 0.06);
+    });
+  }
+  function playWrong(){
+    blip(233, 0, 0.18, 'sawtooth', 0.045);
+    blip(174, 0.13, 0.22, 'sawtooth', 0.04);
+  }
+  function playFinish(){
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function(f, k){
+      blip(f, k * 0.11, 0.28, 'sine', 0.055);
+    });
+  }
+
+  soundBtn.addEventListener('click', function(){
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    soundBtn.classList.toggle('off', !soundOn);
+    if(soundOn) blip(660, 0, 0.12, 'sine', 0.05);
+  });
+
+  /* ============ کاغذ رنگی ============ */
+  function burstConfetti(){
+    var colors = ['#38bdf8', '#f472b6', '#fbbf24', '#34d399', '#a78bfa', '#ffffff'];
+    for(var k = 0; k < 30; k++){
+      var s = document.createElement('span');
+      s.className = 'cft';
+      var size = 6 + Math.random() * 8;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = (12 + Math.random() * 76) + 'vw';
+      s.style.background = colors[k % colors.length];
+      s.style.animationDelay = (Math.random() * 0.12) + 's';
+      s.style.animationDuration = (1.1 + Math.random() * 0.5) + 's';
+      s.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      confettiLayer.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); }, 1900); })(s);
+    }
+  }
+
+  /* ============ وضعیت بازی ============ */
+  var state = null;
+
+  function freshState(){
+    return {
+      i: 0,
+      firstTryCorrect: 0,
+      mistakes: [],
+      status: new Array(questions.length).fill(null),
+      locked: false,
+      mistook: false
+    };
+  }
+
+  function buildDots(){
+    dotsEl.innerHTML = questions.map(function(_, i){
+      return '<span class="dot" data-i="' + i + '"></span>';
+    }).join('');
+    updateDots();
+  }
+  function updateDots(){
+    var list = dotsEl.children;
+    for(var i = 0; i < list.length; i++){
+      var d = list[i];
+      var qi = state.order ? state.order[i] : i;
+      var cls = 'dot';
+      if(state.status[qi] === 'ok') cls += ' ok';
+      else if(state.status[qi] === 'fixed') cls += ' fixed';
+      else if(state.status[qi] === 'tried') cls += ' tried';
+      if(i === state.i && !state.locked) cls += ' now';
+      d.className = cls;
+    }
+  }
+  function updateScore(){
+    starCount.textContent = fa(state.firstTryCorrect);
+  }
+  function setProgress(p){
+    bar.style.width = p + '%';
+    progressEl.setAttribute('aria-valuenow', String(Math.round(p / 100 * questions.length)));
+  }
+
+  /* ============ صفحهٔ شروع ============ */
+  function renderStart(){
+    hud.hidden = true;
+    view.innerHTML = ''
+      + '<div class="intro">'
+      + '  <div class="hero">🔬</div>'
+      + '  <h2>آزمون تعاملی علوم ششم</h2>'
+      + '  <p>مرور درس‌های ۱ تا ۵: از «زنگ علوم» و «سرگذشت دفتر من» تا «کارخانهٔ کاغذسازی»، «سفر به اعماق زمین» و «زمین پویا».</p>'
+      + '  <div class="lessonchips">'
+      + Object.keys(lessons).map(function(k){
+          var L = lessons[k];
+          return '<span class="chip" style="background:' + L.color + '22;border-color:' + L.color + '66;color:' + L.color + '">' + L.icon + ' ' + L.name + '</span>';
+        }).join('')
+      + '  </div>'
+      + '  <ul class="rules">'
+      + '    <li>۱۵ سؤال چهارگزینه‌ای از درس‌های ۱ تا ۵</li>'
+      + '    <li>هر جواب درست، تشویق و ستاره دارد ⭐</li>'
+      + '    <li>اگر اشتباه کنی، راهنما می‌گیری و می‌توانی تصحیح کنی 💡</li>'
+      + '  </ul>'
+      + '  <button class="btn primary big" type="button" id="startBtn">شروع آزمون 🚀</button>'
+      + '</div>';
+    document.getElementById('startBtn').addEventListener('click', startQuiz);
+  }
+
+  function startQuiz(){
+    state = freshState();
+    state.order = shuffle(questions.map(function(_, i){ return i; }));
+    hud.hidden = false;
+    buildDots();
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ============ نمایش سؤال ============ */
+  function renderQuestion(){
+    var qi = state.order[state.i];
+    var q = questions[qi];
+    var L = lessons[q.lesson];
+    setProgress((state.i / questions.length) * 100);
+    updateDots();
+    updateScore();
+
+    view.innerHTML = ''
+      + '<div class="qwrap">'
+      + '  <div class="qhead">'
+      + '    <span class="chip" style="background:' + L.color + '22;border-color:' + L.color + '66;color:' + L.color + '">' + L.icon + ' ' + L.name + '</span>'
+      + '    <span class="counter">سؤال ' + fa(state.i + 1) + ' از ' + fa(questions.length) + '</span>'
+      + '  </div>'
+      + '  <h2 class="qtext">' + q.q + '</h2>'
+      + '  <div class="options" id="options" role="group" aria-label="گزینه‌ها">'
+      + q.options.map(function(t, i){
+          return '<button class="opt" type="button" data-i="' + i + '">'
+            + '<span class="key">' + fa(i + 1) + '</span>'
+            + '<span class="otext">' + t + '</span>'
+            + '</button>';
+        }).join('')
+      + '  </div>'
+      + '  <div class="fb-slot" id="fbSlot" aria-live="polite"></div>'
+      + '</div>';
+
+    var opts = view.querySelectorAll('.opt');
+    for(var i = 0; i < opts.length; i++){
+      (function(btn){
+        btn.addEventListener('click', function(){
+          choose(Number(btn.dataset.i), btn);
+        });
+      })(opts[i]);
+    }
+  }
+
+  function recordWrong(qi, optionIdx, pos){
+    var m = null;
+    for(var i = 0; i < state.mistakes.length; i++){
+      if(state.mistakes[i].qi === qi){ m = state.mistakes[i]; break; }
+    }
+    if(!m){
+      m = { qi: qi, pos: pos, picks: [] };
+      state.mistakes.push(m);
+    }
+    if(m.picks.indexOf(optionIdx) === -1) m.picks.push(optionIdx);
+    return m;
+  }
+
+  function choose(optionIdx, btn){
+    if(state.locked || btn.disabled) return;
+
+    var qi = state.order[state.i];
+    var q = questions[qi];
+    var slot = document.getElementById('fbSlot');
+    if(!slot) return;
+
+    if(optionIdx === q.answer){
+      /* ---- پاسخ درست ---- */
+      state.locked = true;
+      var opts = view.querySelectorAll('.opt');
+      for(var i = 0; i < opts.length; i++){
+        opts[i].disabled = true;
+      }
+      btn.classList.add('correct');
+      btn.querySelector('.key').textContent = '✓';
+
+      var firstTry = !state.mistook;
+      if(firstTry){
+        state.firstTryCorrect++;
+        state.status[qi] = 'ok';
+      }else{
+        state.status[qi] = 'fixed';
+      }
+      updateDots();
+      updateScore();
+      playCorrect();
+      if(firstTry) burstConfetti();
+
+      var praise = pick(praises, state.i * 3 + state.firstTryCorrect);
+      var isLast = state.i === questions.length - 1;
+
+      slot.innerHTML = ''
+        + '<div class="feedback good">'
+        + '  <div class="fb-title">'
+        + '    <span>🎉 ' + praise + '</span>'
+        + '    <span class="badge' + (firstTry ? '' : ' gold') + '">' + (firstTry ? 'درست از تلاش اول ⭐' : 'با تصحیح درست شد ✅') + '</span>'
+        + '  </div>'
+        + '  <div class="fb-body">' + q.explain + '</div>'
+        + '  <div class="fb-actions">'
+        + '    <button class="btn primary" type="button" id="nextBtn">' + (isLast ? 'دیدن کارنامه 🏁' : 'سؤال بعدی ✨') + '</button>'
+        + '  </div>'
+        + '</div>';
+
+      var nb = document.getElementById('nextBtn');
+      if(nb) nb.addEventListener('click', nextQuestion);
+
+    }else{
+      /* ---- پاسخ نادرست: راهنما + امکان تصحیح ---- */
+      btn.classList.add('wrong');
+      btn.disabled = true;
+      btn.querySelector('.key').textContent = '✕';
+
+      if(!state.mistook){
+        state.mistook = true;
+        state.status[qi] = 'tried';
+      }
+      var m = recordWrong(qi, optionIdx, state.i);
+      updateDots();
+      playWrong();
+
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+
+      var pep = pick(pepTalks, state.i + m.picks.length);
+
+      slot.innerHTML = ''
+        + '<div class="feedback bad">'
+        + '  <div class="fb-title">'
+        + '    <span>🤔 اشتباه بود، اشکالی ندارد!</span>'
+        + '    <span class="badge gold">می‌توانی تصحیح کنی 💡</span>'
+        + '  </div>'
+        + '  <div class="fb-body">'
+        + '    <div class="hint">راهنما: ' + q.hint + '</div>'
+        + '    <div class="pep">' + pep + '</div>'
+        + '  </div>'
+        + '  <div class="fb-note">یکی از گزینه‌های دیگر را انتخاب کن تا به سؤال بعد برویم.</div>'
+        + '</div>';
+    }
+  }
+
+  function nextQuestion(){
+    if(state.i === questions.length - 1){
+      renderEnd();
+      return;
+    }
+    state.i++;
+    state.locked = false;
+    state.mistook = false;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ============ کارنامه ============ */
+  function endLevel(ft, total){
+    var r = ft / total;
+    if(r === 1) return { emoji: '🏆', title: 'عالی! تو یک دانشمند واقعی هستی!', sub: 'همهٔ ۱۵ سؤال را از تلاش اول درست جواب دادی. آفرین به این ذهن کنجکاو و دقیق!' };
+    if(r >= 0.85) return { emoji: '🌟', title: 'فوق‌العاده بود!', sub: 'فقط چند قدم تا کامل شدن مانده؛ اشتباه‌هایت را مرور کن و دوباره امتحان کن.' };
+    if(r >= 0.66) return { emoji: '👏', title: 'خیلی خوب بود!', sub: 'بخش زیادی از مطالب را خوب یاد گرفته‌ای. با یک مرور کوتاه، بی‌نقص می‌شوی.' };
+    if(r >= 0.4) return { emoji: '💪', title: 'خوب بود! ادامه بده.', sub: 'هر اشتباه، یک فرصت یادگیری است. مرور اشتباه‌ها را بخوان و یک بار دیگر آزمون بده.' };
+    return { emoji: '🌱', title: 'شروع خوبی بود!', sub: 'یادگیری مثل رشد یک درخت است؛ آرام‌آرام ولی پیوسته. با مرور درس‌ها دوباره امتحان کن.' };
+  }
+
+  function renderEnd(){
+    state.locked = true;
+    setProgress(100);
+    updateDots();
+    updateScore();
+
+    var total = questions.length;
+    var ft = state.firstTryCorrect;
+    var corr = total - ft;
+    var lvl = endLevel(ft, total);
+
+    playFinish();
+    if(ft >= Math.ceil(total * 0.85)) burstConfetti();
+
+    var starsHtml = '';
+    for(var k = 0; k < total; k++){
+      starsHtml += '<span class="' + (k < ft ? 's1' : 's0') + '">★</span>';
+    }
+
+    var reviewHtml = '';
+    if(state.mistakes.length){
+      state.mistakes.slice().sort(function(a, b){
+        var pa = (typeof a.pos === 'number') ? a.pos : a.qi;
+        var pb = (typeof b.pos === 'number') ? b.pos : b.qi;
+        return pa - pb;
+      }).forEach(function(m){
+        var q = questions[m.qi];
+        var L = lessons[q.lesson];
+        var missed = m.picks.map(function(p){ return q.options[p]; }).join(' / ');
+        reviewHtml += ''
+          + '<li>'
+          + '  <div class="rq">'
+          + '    <span class="chip" style="background:' + L.color + '22;border-color:' + L.color + '66;color:' + L.color + '">' + L.icon + ' ' + L.name + '</span>'
+          + '    <span class="rnum">سؤال ' + fa(((typeof m.pos === 'number') ? m.pos : m.qi) + 1) + '</span>'
+          + '  </div>'
+          + '  <div class="rq2">' + q.q + '</div>'
+          + '  <div class="rw">❌ انتخاب تو: ' + missed + '</div>'
+          + '  <div class="rc">✅ پاسخ درست: ' + q.options[q.answer] + '</div>'
+          + '  <div class="re">📌 ' + q.explain + '</div>'
+          + '</li>';
+      });
+    }else{
+      reviewHtml = '<li class="nope">🎯 هیچ اشتباهی نداشتی! فوق‌العاده بود.</li>';
+    }
+
+    view.innerHTML = ''
+      + '<div class="endwrap">'
+      + '  <div class="medal">' + lvl.emoji + '</div>'
+      + '  <h2 class="endtitle">' + lvl.title + '</h2>'
+      + '  <p class="endsub">' + lvl.sub + '</p>'
+      + '  <div class="starrow">' + starsHtml + '</div>'
+      + '  <div class="starnote">' + fa(ft) + ' ستاره از ' + fa(total) + ' — پاسخ درست در تلاش اول</div>'
+      + '  <div class="stats">'
+      + '    <div class="stat"><b>' + fa(ft) + '</b><span>درست از تلاش اول</span></div>'
+      + '    <div class="stat"><b>' + fa(corr) + '</b><span>تصحیح‌شده</span></div>'
+      + '    <div class="stat"><b>' + fa(total) + '</b><span>کل سؤال‌ها</span></div>'
+      + '  </div>'
+      + '  <blockquote class="motiv">' + pick(pepTalks, ft + 2) + '<br>' + pick(closingLines, ft) + '</blockquote>'
+      + '  <div class="reviewhead">📚 مرور اشتباه‌ها</div>'
+      + '  <ul class="review">' + reviewHtml + '</ul>'
+      + '  <div class="actions">'
+      + '    <button class="btn primary big" type="button" id="againBtn">آزمون دوباره 🔄</button>'
+      + '  </div>'
+      + '  <div class="foot">ساخته‌شده برای مرور درس ۱ تا ۵ علوم تجربی ششم</div>'
+      + '</div>';
+
+    var ab = document.getElementById('againBtn');
+    if(ab) ab.addEventListener('click', startQuiz);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ============ شروع ============ */
+  renderStart();
+})();
+</script>
+</body>
+</html>
